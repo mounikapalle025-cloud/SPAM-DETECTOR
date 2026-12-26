@@ -1,6 +1,10 @@
 
 import streamlit as st
 import os
+try:
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
 
 from src.spam_detector import detect_spam
 
